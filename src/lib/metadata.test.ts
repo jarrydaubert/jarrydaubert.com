@@ -113,27 +113,28 @@ describe("project metadata", () => {
     );
   });
 
-  it.each(
-    allProjects,
-  )("preserves the existing metadata for listed project $name", async (project) => {
-    expect(getProject(project.slug)?.listed).toBe(true);
-    const metadata = await generateProjectMetadata({
-      params: Promise.resolve({ slug: project.slug }),
-    });
+  it.each(allProjects)(
+    "preserves the existing metadata for listed project $name",
+    async (project) => {
+      expect(getProject(project.slug)?.listed).toBe(true);
+      const metadata = await generateProjectMetadata({
+        params: Promise.resolve({ slug: project.slug }),
+      });
 
-    expect(metadata).toEqual(
-      buildMetadata({
-        title: project.name,
-        description: `${project.summary} ${project.theme}`,
-        path: project.href,
-      }),
-    );
-    expect(metadata.robots).toMatchObject({
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true },
-    });
-  });
+      expect(metadata).toEqual(
+        buildMetadata({
+          title: project.name,
+          description: `${project.summary} ${project.theme}`,
+          path: project.href,
+        }),
+      );
+      expect(metadata.robots).toMatchObject({
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true },
+      });
+    },
+  );
 });
 
 describe("robots", () => {
